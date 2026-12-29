@@ -806,6 +806,17 @@ section{padding:92px 0}
 
   document.getElementById('ano').textContent = new Date().getFullYear();
 
+  // Link por rede: niliapp.com.br/?origem=instagram leva a origem até o cadastro e a Google Play.
+  var origem = (new URLSearchParams(location.search).get('origem') || '').toLowerCase();
+  if (['instagram', 'tiktok', 'youtube', 'facebook', 'kwai', 'google'].indexOf(origem) !== -1) {
+    document.querySelectorAll('a[href$="niliconsultora.com.br/cadastro"]').forEach(function (a) {
+      a.href += '?origem=' + origem;
+    });
+    document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(function (a) {
+      a.href += '&referrer=' + encodeURIComponent('utm_source=' + origem + '&utm_medium=social');
+    });
+  }
+
   var topo = document.getElementById('topo');
   var marcar = function () { topo.classList.toggle('rolou', window.scrollY > 8); };
   marcar(); window.addEventListener('scroll', marcar, { passive: true });
