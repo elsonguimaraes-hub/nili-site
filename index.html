@@ -808,12 +808,12 @@ section{padding:92px 0}
 
   // Link por rede: niliapp.com.br/?origem=instagram leva a origem até o cadastro e a Google Play.
   var origem = (new URLSearchParams(location.search).get('origem') || '').toLowerCase();
-  if (['instagram', 'tiktok', 'youtube', 'facebook', 'kwai', 'google'].indexOf(origem) !== -1) {
+  if (/^(instagram|tiktok|youtube|facebook|kwai|google)(_ad[1-9][0-9]?)?$/.test(origem)) {
     document.querySelectorAll('a[href$="niliconsultora.com.br/cadastro"]').forEach(function (a) {
       a.href += '?origem=' + origem;
     });
     document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(function (a) {
-      a.href += '&referrer=' + encodeURIComponent('utm_source=' + origem + '&utm_medium=social');
+      a.href += '&referrer=' + encodeURIComponent('utm_source=' + origem + (origem.indexOf('_ad') > 0 ? '&utm_medium=paid' : '&utm_medium=social'));
     });
   }
 
